@@ -8,15 +8,23 @@ https://neervasa00000000.github.io/Globus/
 
 ## Local files
 
-The working copy is in `/Users/neervasa/Desktop/PhD/BernHard/Website`. `index.html` contains the page content, `styles.css` controls its appearance, and `script.js` draws the interactive globe preview.
+All source files are in the repository’s `Website/` folder. `index.html` contains the page content, `styles.css` controls its appearance, and `script.js` draws the interactive globe preview.
 
 ## Preview
 
-Run `python3 -m http.server 4173` in this folder and open http://localhost:4173. The page uses relative asset URLs so it also works under GitHub Pages' `/Globus/` path.
+Run `python3 -m http.server 4173 --directory Website` from the repository root and open http://localhost:4173. The page uses relative asset URLs so it also works under GitHub Pages' `/Globus/` path.
 
 ## Publishing
 
-The website is maintained on `codex/globus-website`. GitHub Pages publishes the root of this branch. Changes pushed to the branch are rebuilt automatically. No changes to the separate application repository are required.
+The default source branch is `codex/globus-website`, whose root contains only `Website/`. GitHub Pages serves generated output from the separate `codex/pages-deploy` branch, keeping the public URL unchanged without adding root-level workflow files.
+
+After editing, commit your changes, then run from the repository root:
+
+```sh
+sh Website/publish.sh
+```
+
+The script pushes the source branch and publishes the committed `Website/` directory to the deployment branch. The deployment branch is generated output; edit the source branch instead. No application code is stored or changed here.
 
 ## Imagery and product status
 
